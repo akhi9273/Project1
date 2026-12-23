@@ -1,0 +1,21 @@
+
+import { useFormStatus } from "react-dom";
+
+// Submit Button component
+function SubmitButton({ label }) {
+
+    // Check whether form submission is in progress
+    const { pending } = useFormStatus();
+
+    return (
+        <button
+            type="submit"
+            disabled={pending}
+            className="rounded-lg bg-blue-600 px-6 py-3 font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+            {pending ? "Saving..." : label}
+        </button>
+    );
+}
+
+export default SubmitButton;
